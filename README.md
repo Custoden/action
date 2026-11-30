@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Custoden/action@v0.3.0
+      - uses: Custoden/action@v0.3.1
 ```
 
 Pin `Custoden/action` to the commit SHA of the release too, with the version as a comment.
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Custoden/action@v0.3.0
+      - uses: Custoden/action@v0.3.1
   test:
     needs: custoden
     runs-on: ubuntu-latest
@@ -76,7 +76,7 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: Custoden/action@v0.3.0
+      - uses: Custoden/action@v0.3.1
         with:
           cancel-runs: true
           comment: true
