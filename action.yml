@@ -1,5 +1,5 @@
 name: Custoden Check
-description: Check new and changed dependencies, workflows and CI files for malware and secret theft, and stop other runs when something is found.
+description: Check changed dependencies, workflows and CI files for malware and secret theft, and stop other runs when found.
 author: Custoden
 branding:
   icon: shield
