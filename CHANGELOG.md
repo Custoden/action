@@ -2,6 +2,12 @@
 
 All notable changes to Custoden Check. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.3.1] - 2026-11-30
+
+### Fixed
+
+- Shortened the action description to fit the GitHub Marketplace limit.
+
 ## [0.3.0] - 2026-11-16
 
 ### Added
