@@ -59,3 +59,13 @@ describe('API client', () => {
     assert.equal(calls.length, 1)
   })
 })
+
+describe('API key', () => {
+  it('sends the api-key input as a bearer token', async () => {
+    const { fn, calls } = fakeFetch([{ status: 200, body: { results: [] } }, { status: 200, body: { results: [] } }])
+    await createClient({ baseUrl: 'https://x', userAgent: 'test', fetch: fn, apiKey: 'cst_key' }).checkPackages([pkg])
+    assert.equal(/** @type {any} */ (calls[0].init.headers).authorization, 'Bearer cst_key')
+    await createClient({ baseUrl: 'https://x', userAgent: 'test', fetch: fn }).checkPackages([pkg])
+    assert.equal(/** @type {any} */ (calls[1].init.headers).authorization, undefined)
+  })
+})

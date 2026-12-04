@@ -36,6 +36,9 @@ inputs:
   github-token:
     description: Token used to read files at the base commit and to post the comment.
     default: ${{ github.token }}
+  api-key:
+    description: Optional API key from https://custoden.com/dashboard, stored as a secret. Removes rate limits.
+    default: ''
   api-url:
     description: Custoden API base URL.
     default: https://api.custoden.com

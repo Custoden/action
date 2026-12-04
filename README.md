@@ -10,7 +10,7 @@ On every pull request it:
 - Annotates the affected files, writes a job summary, and fails the check when something crosses your threshold.
 - Optionally cancels the other workflow runs for the same commit.
 
-Only what changed is checked, so the free rate limit goes a long way.
+Only what changed is checked, so the free rate limit goes a long way. For busy repositories, a free account [removes the limits](#rate-limits).
 
 ## Usage
 
@@ -121,6 +121,7 @@ On `push` and `merge_group` the action compares against the previous commit. On 
 | `comment` | `false` | Post a pull request comment. Needs `pull-requests: write` |
 | `max-packages` | `50` | Most packages to check in one run. The rest are listed as not checked |
 | `github-token` | `${{ github.token }}` | Used to read files at the base commit and to post the comment |
+| `api-key` | none | Optional API key from your [dashboard](https://custoden.com/dashboard), stored as a secret. Removes rate limits |
 | `api-url` | `https://api.custoden.com` | API base URL |
 
 ## Outputs
@@ -158,6 +159,18 @@ Lockfiles in subdirectories are found too. Packages from git, local paths and wo
 | `ok` | Passes. Known vulnerabilities are listed in the summary |
 
 See [package findings](https://docs.custoden.com/reference/package-findings) and [workflow rules](https://docs.custoden.com/reference/workflow-rules) for what each finding means.
+
+## Rate limits
+
+Without an API key, the action uses the free API, which is [rate limited](https://docs.custoden.com/getting-started/rate-limits) per IP address. GitHub-hosted runners share IP addresses, so busy repositories can reach the limit. To remove it, sign in at [custoden.com](https://custoden.com/login) with an email code, create an API key on the dashboard, save it as a repository or organization secret, and pass it in:
+
+```yaml
+- uses: Custoden/action@v0.3.1
+  with:
+    api-key: ${{ secrets.CUSTODEN_API_KEY }}
+```
+
+Pull requests from forks do not receive secrets, so those runs use the free limits. Keys do not expire. Disconnect a key on the dashboard if it leaks.
 
 ## When the API cannot be reached
 

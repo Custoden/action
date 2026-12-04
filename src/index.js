@@ -82,7 +82,10 @@ async function main() {
   const maxPackages = Number(input('max-packages', '50'))
   if (!Number.isInteger(maxPackages) || maxPackages < 1) throw new Error('Input max-packages must be a positive integer.')
 
+  const apiKey = input('api-key').trim()
+  if (apiKey) console.log(`::add-mask::${apiKey}`)
   const client = createClient({
+    apiKey,
     baseUrl: input('api-url', 'https://api.custoden.com'),
     userAgent: `custoden-action/${pkg.version} (+https://github.com/Custoden/action)`,
     log: (m) => console.log(m),
@@ -140,7 +143,9 @@ async function main() {
   const stopOn = (err) => {
     if (!(err instanceof ApiError)) return
     if (err.status === 0 || err.status >= 500) unreachable = true
-    if (err.status === 0 || err.status === 429 || err.status >= 500) stopped = err.message
+    if (err.status === 0 || err.status >= 500) stopped = err.message
+    if (err.status === 429) stopped = apiKey ? err.message : `${err.message} Add the api-key input with a free key from https://custoden.com/dashboard to remove rate limits.`
+    if (err.code === 'invalid_api_key') stopped = `${err.message} Update the secret used for the api-key input.`
   }
 
   const stopRuns = async () => {

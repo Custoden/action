@@ -36,6 +36,7 @@ export class ApiError extends Error {
  * @property {typeof fetch} [fetch]
  * @property {(seconds: number) => Promise<void>} [sleep]
  * @property {(message: string) => void} [log]
+ * @property {string} [apiKey] Account key. Signed-in requests have no rate limits.
  */
 
 /** @param {ClientOptions} options */
@@ -58,7 +59,11 @@ export function createClient(options) {
       try {
         res = await doFetch(`${base}${path}`, {
           ...init,
-          headers: { 'user-agent': options.userAgent, ...init.headers },
+          headers: {
+            'user-agent': options.userAgent,
+            ...(options.apiKey ? { authorization: `Bearer ${options.apiKey}` } : {}),
+            ...init.headers,
+          },
           signal: AbortSignal.timeout(120_000),
         })
       } catch (err) {
