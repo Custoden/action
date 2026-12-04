@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Custoden/action@v0.3.1
+      - uses: Custoden/action@v0.4.0
 ```
 
 Pin `Custoden/action` to the commit SHA of the release too, with the version as a comment.
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Custoden/action@v0.3.1
+      - uses: Custoden/action@v0.4.0
   test:
     needs: custoden
     runs-on: ubuntu-latest
@@ -76,7 +76,7 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: Custoden/action@v0.3.1
+      - uses: Custoden/action@v0.4.0
         with:
           cancel-runs: true
           comment: true
@@ -165,7 +165,7 @@ See [package findings](https://docs.custoden.com/reference/package-findings) and
 Without an API key, the action uses the free API, which is [rate limited](https://docs.custoden.com/getting-started/rate-limits) per IP address. GitHub-hosted runners share IP addresses, so busy repositories can reach the limit. To remove it, sign in at [custoden.com](https://custoden.com/login) with an email code, create an API key on the dashboard, save it as a repository or organization secret, and pass it in:
 
 ```yaml
-- uses: Custoden/action@v0.3.1
+- uses: Custoden/action@v0.4.0
   with:
     api-key: ${{ secrets.CUSTODEN_API_KEY }}
 ```

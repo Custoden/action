@@ -2,6 +2,16 @@
 
 All notable changes to Custoden Check. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- `api-key` input. A free API key from custoden.com/dashboard removes rate limits.
+
+### Changed
+
+- When the rate limit stops a run, the warning explains how to remove it.
+
 ## [0.3.1] - 2026-11-30
 
 ### Fixed
